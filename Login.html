@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Website</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
+    <style>
+        .product-card {
+            transition: transform 0.3s ease-in-out;
+        }
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-black">
+        <div class="container">
+            <a class="navbar-brand text-white" href="#">T-NIKE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item "><a class="nav-link text-white" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-white " href="Product.html">Products</a></li>
+                    
+                   
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="text-center">Login</h2>
+        <form id="login-form" class="w-100 mx-auto" style="max-width: 400px;">
+            <div class="mb-3">
+                <label for="mobile" class="form-label">Mobile Number</label>
+                <input type="tel" class="form-control" id="mobile" placeholder="Enter mobile number" required pattern="[0-9]{10}">
+            </div>
+            <button type="button" class="btn btn-primary w-100" onclick="sendOTP()">Send OTP</button>
+        </form>
+
+        <form id="otp-form" class="w-100 mx-auto mt-3 d-none" style="max-width: 400px;">
+            <div class="mb-3">
+                <label for="otp" class="form-label">Enter Any 5 Digit Number </label>
+                <input type="text" class="form-control" id="otp" placeholder="Enter OTP " required>
+            </div>
+            <button type="button" class="btn btn-success w-100" onclick="verifyOTP()"><a class="btn btn primary" href="User.html">Verify OTP</a></button>
+        </form>
+    </div>
+
+    <script>
+        function sendOTP() {
+            document.getElementById('otp-form').classList.remove('d-none');
+            alert('OTP sent to your mobile number');
+        }
+
+        function verifyOTP() {
+            alert('OTP Verified! Login Successful');
+           
+        }
+    </script>
+</body>
+</html>
